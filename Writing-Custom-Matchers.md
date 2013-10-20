@@ -92,7 +92,7 @@ fails with the message
 
     Expected calendar date falling on Saturday, but was <06 Apr 2008>
 
-and Xcode shows it as a build error. Clicking the error message takes you to the assertion that
+and Xcode shows it as a test error. Clicking the error message takes you to the assertion that
 failed.
 
 Even though the `onASaturday` function creates a new matcher each time it is called, you should
