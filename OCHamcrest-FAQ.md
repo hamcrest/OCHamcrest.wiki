@@ -1,6 +1,6 @@
 ## Is OCHamcrest compatible with ____?
 
-Yes, for at least the following:
+OCHamcrest is compatible with the following testing frameworks:
 
 * XCTest
 * OCUnit (SenTestingKit)
