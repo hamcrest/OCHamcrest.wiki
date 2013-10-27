@@ -32,7 +32,7 @@ Here's the interface:
 
 
 // Factory function to generate Saturday matcher.
-OBJC_EXPORT id <HCMatcher> onASaturday();
+OBJC_EXPORT id onASaturday();
 ```
 
 The interface consists of two parts: a class definition, and a factory function (with C binding).
@@ -72,7 +72,7 @@ Here's what the implementation looks like:
 @end
 
 
-id <HCMatcher> onASaturday()
+id onASaturday()
 {
     return [[IsGivenDayOfWeek alloc] initWithDayOfWeek:6];
 }
