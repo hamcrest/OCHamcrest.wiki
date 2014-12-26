@@ -22,9 +22,8 @@ Here's the interface:
 
 // Matches dates that fall on a given day of the week.
 @interface IsGivenDayOfWeek : HCBaseMatcher
-{
-    NSInteger _dayOfWeek;      // Sunday is 0, Saturday is 6
-}
+
+@property (nonatomic, readonly, assign) NSInteger dayOfWeek;  // Sunday is 0, Saturday is 6
 
 - (instancetype)initWithDayOfWeek:(NSInteger)dayOfWeek;
 
@@ -58,7 +57,7 @@ Here's what the implementation looks like:
     if (![item respondsToSelector:@selector(dayOfWeek)])
         return NO;
 
-    return [item dayOfWeek] == _dayOfWeek;
+    return [item dayOfWeek] == self.dayOfWeek;
 }
 
 // Describe the matcher.
@@ -66,7 +65,7 @@ Here's what the implementation looks like:
 {
     NSString* dayAsString[] =
         { @"Sunday", @"Monday", @"Tuesday", @"Wednesday", @"Thursday", @"Friday", @"Saturday" };
-    [[description appendText:@"calendar date falling on "] appendText:dayAsString[_dayOfWeek]];
+    [[description appendText:@"calendar date falling on "] appendText:dayAsString[self.dayOfWeek]];
 }
 
 @end
