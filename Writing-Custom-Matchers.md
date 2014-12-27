@@ -39,7 +39,9 @@ Here's what the implementation looks like:
 
 ```obj-c
 #import "IsGivenDayOfWeek.h"
-#import <OCHamcrest/HCDescription.h>
+
+static NSString* const dayAsString[] =
+        { @"Sunday", @"Monday", @"Tuesday", @"Wednesday", @"Thursday", @"Friday", @"Saturday" };
 
 @implementation IsGivenDayOfWeek
 
@@ -63,8 +65,6 @@ Here's what the implementation looks like:
 // Describe the matcher.
 - (void)describeTo:(id <HCDescription>)description
 {
-    NSString* dayAsString[] =
-        { @"Sunday", @"Monday", @"Tuesday", @"Wednesday", @"Thursday", @"Friday", @"Saturday" };
     [[description appendText:@"calendar date falling on "] appendText:dayAsString[self.dayOfWeek]];
 }
 
