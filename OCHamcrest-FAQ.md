@@ -11,6 +11,7 @@ OCHamcrest's regular `assertThat` and `assertWithTimeout` is compatible with the
 * OCMock
 * OCMockito
 
+Note that you can use any OCHamcrest matchers directly, apart from `assertThat`.
 
 ## How do you express "any CGRect" when verifying a method argument?
 
