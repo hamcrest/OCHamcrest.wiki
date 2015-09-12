@@ -11,11 +11,6 @@ OCHamcrest's regular `assertThat` and `assertWithTimeout` is compatible with the
 * OCMock
 * OCMockito
 
-In addition, there are C variants `assertThatC` and `assertWithTimeoutC` for testing frameworks that express tests as standalone functions, not methods. For Cedar, use can get better test reporting with:
-
-    HCCedarTestFailureHandler *cedarHandler = [[HCCedarTestFailureHandler alloc] init];
-    [HCTestFailureHandlerChain addHandler:cedarHandler];
-
 
 ## How do you express "any CGRect" when verifying a method argument?
 
