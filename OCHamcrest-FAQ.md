@@ -5,6 +5,7 @@ OCHamcrest's regular `assertThat` and `assertWithTimeout` is compatible with the
 * XCTest
 * OCUnit (SenTestingKit)
 * Kiwi
+* Cedar
 * GHUnit
 * Google Toolbox for Mac (GTM)
 * OCMock
