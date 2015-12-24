@@ -15,5 +15,8 @@ Note that you can use any OCHamcrest matchers directly, apart from `assertThat`.
 
 ## I'm getting an "unrecognized selector" error
 
-See something like `+[NSInvocation och_invocationWithTarget:selector:]: unrecognized selector sent to class`?
-Then add `-ObjC` to the "Other Linker Flags" of your test target.
+If you see something like
+
+> +[NSInvocation och_invocationWithTarget:selector:]: unrecognized selector sent to class
+
+then add `-ObjC` to the "Other Linker Flags" of your test target.
