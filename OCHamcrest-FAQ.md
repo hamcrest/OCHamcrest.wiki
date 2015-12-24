@@ -12,3 +12,7 @@ OCHamcrest's regular `assertThat` and `assertWithTimeout` is compatible with the
 * OCMockito
 
 Note that you can use any OCHamcrest matchers directly, apart from `assertThat`.
+
+## `+[NSInvocation och_invocationWithTarget:selector:]: unrecognized selector sent to class`
+
+Add `-ObjC` to the "Other Linker Flags" of your test target.
