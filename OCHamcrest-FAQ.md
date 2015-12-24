@@ -13,6 +13,7 @@ OCHamcrest's regular `assertThat` and `assertWithTimeout` is compatible with the
 
 Note that you can use any OCHamcrest matchers directly, apart from `assertThat`.
 
-## `+[NSInvocation och_invocationWithTarget:selector:]: unrecognized selector sent to class`
+## I'm getting an "unrecognized selector" error
 
-Add `-ObjC` to the "Other Linker Flags" of your test target.
+See something like `+[NSInvocation och_invocationWithTarget:selector:]: unrecognized selector sent to class`?
+Then add `-ObjC` to the "Other Linker Flags" of your test target.
