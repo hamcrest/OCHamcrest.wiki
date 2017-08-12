@@ -12,8 +12,14 @@ we want to write:
 ```obj-c
 - (void)testDateIsOnASaturday
 {
-    NSCalendarDate* date = [NSCalendarDate dateWithString:@"26 Apr 2008" calendarFormat:@"%d %b %Y"];
-    assertThat(date, is(onASaturday()))
+    NSDateComponents *dateComponents = [[NSDateComponents alloc] init];
+    dateComponents.day = 26;
+    dateComponents.month = 4;
+    dateComponents.year = 2008;
+    NSCalendar *gregorianCalendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
+    NSDate *date = [gregorianCalendar dateFromComponents:dateComponents];
+
+    assertThat(date, is(onASaturday()));
 }
 ```
 
@@ -25,7 +31,7 @@ Here's the interface:
 // Matches dates that fall on a given day of the week.
 @interface IsGivenDayOfWeek : HCBaseMatcher
 
-@property (nonatomic, readonly, assign) NSInteger dayOfWeek;  // Sunday is 0, Saturday is 6
+@property (nonatomic, readonly, assign) NSInteger dayOfWeek;  // Sunday is 1, Saturday is 7
 
 - (instancetype)initWithDayOfWeek:(NSInteger)dayOfWeek;
 
@@ -43,7 +49,7 @@ Here's what the implementation looks like:
 #import "IsGivenDayOfWeek.h"
 
 static NSString* const dayAsString[] =
-        { @"Sunday", @"Monday", @"Tuesday", @"Wednesday", @"Thursday", @"Friday", @"Saturday" };
+        { @"ZERO", @"Sunday", @"Monday", @"Tuesday", @"Wednesday", @"Thursday", @"Friday", @"Saturday" };
 
 @implementation IsGivenDayOfWeek
 
@@ -58,16 +64,17 @@ static NSString* const dayAsString[] =
 // Test whether item matches.
 - (BOOL)matches:(id)item
 {
-    if (![item respondsToSelector:@selector(dayOfWeek)])
+    if (![item isKindOfClass:[NSDate class]])
         return NO;
 
-    return [item dayOfWeek] == self.dayOfWeek;
+    NSCalendar *gregorianCalendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
+    return [gregorianCalendar component:NSCalendarUnitWeekday fromDate:item] == self.dayOfWeek;
 }
 
 // Describe the matcher.
 - (void)describeTo:(id <HCDescription>)description
 {
-    [[description appendText:@"calendar date falling on "] appendText:dayAsString[self.dayOfWeek]];
+    [[description appendText:@"date falling on "] appendText:dayAsString[self.dayOfWeek]];
 }
 
 @end
@@ -75,23 +82,29 @@ static NSString* const dayAsString[] =
 
 id onASaturday()
 {
-    return [[IsGivenDayOfWeek alloc] initWithDayOfWeek:6];
+    return [[IsGivenDayOfWeek alloc] initWithDayOfWeek:7];
 }
 ```
 
-For our Matcher implementation we implement the `-matches:` method (which calls
-`-dayOfWeek `after confirming that the argument has such a method) and the
-`-describe_to:` method (which is used to produce a failure message when a test fails).
+For our Matcher implementation we implement the `-matches:` method
+(which determines the weekday after confirming the argument is a NSDate)
+and the `-describe_to:` method
+(which is used to produce a failure message when a test fails).
 Here's an example of failure:
 
 ```obj-c
-NSCalendarDate* date = [NSCalendarDate dateWithString:@"06 Apr 2008" calendarFormat:@"%d %b %Y"];
-assertThat(date, is(onASaturday()));
+    NSDateComponents *dateComponents = [[NSDateComponents alloc] init];
+    dateComponents.day = 6;
+    dateComponents.month = 4;
+    dateComponents.year = 2008;
+    NSCalendar *gregorianCalendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
+    NSDate *date = [gregorianCalendar dateFromComponents:dateComponents];
+    assertThat(date, is(onASaturday()));
 ```
 
 fails with the message
 
-    Expected calendar date falling on Saturday, but was <06 Apr 2008>
+    Expected calendar date falling on Saturday, but was <2008-04-06 07:00:00 +0000>
 
 and Xcode shows it as a test error. Clicking the error message takes you to the assertion that
 failed.
