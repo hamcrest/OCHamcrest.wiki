@@ -31,7 +31,7 @@ Here's the interface:
 // Matches dates that fall on a given day of the week.
 @interface IsGivenDayOfWeek : HCBaseMatcher
 
-@property (nonatomic, readonly, assign) NSInteger dayOfWeek;  // Sunday is 1, Saturday is 7
+@property (nonatomic, readonly, assign) NSInteger dayOfWeek; // Sunday is 1, Saturday is 7
 
 - (instancetype)initWithDayOfWeek:(NSInteger)dayOfWeek;
 
