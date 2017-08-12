@@ -99,6 +99,7 @@ Here's an example of failure:
     dateComponents.year = 2008;
     NSCalendar *gregorianCalendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
     NSDate *date = [gregorianCalendar dateFromComponents:dateComponents];
+
     assertThat(date, is(onASaturday()));
 ```
 
