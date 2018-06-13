@@ -1,4 +1,4 @@
-_The following is a quick introduction. For a more comprehensive guide, see [How to Make Your Own OCHamcrest Matcher for Powerful Asserts](http://qualitycoding.org/custom-ochamcrest-matcher/)._
+_The following is a quick introduction. For a more comprehensive guide, see [How to Make Your Own OCHamcrest Matcher for Powerful Asserts](https://qualitycoding.org/custom-ochamcrest-matcher/)._
 
 OCHamcrest comes bundled with lots of useful matchers, but you'll probably find that you need to
 create your own from time to time to fit your testing needs.
