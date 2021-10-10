@@ -39,7 +39,7 @@ Here's the interface:
 
 
 // Factory function to generate Saturday matcher.
-FOUNDATION_EXPORT id onASaturday();
+FOUNDATION_EXPORT id onASaturday(void);
 ```
 
 The interface consists of two parts: a class definition, and a factory function (with C binding).
@@ -80,7 +80,7 @@ static NSString* const dayAsString[] =
 @end
 
 
-id onASaturday()
+id onASaturday(void)
 {
     return [[IsGivenDayOfWeek alloc] initWithDayOfWeek:7];
 }
